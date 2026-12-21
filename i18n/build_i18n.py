@@ -69,6 +69,19 @@ def tr(text, lang):
     return lead + out + trail
 
 
+MONTHS = {
+    'mr': ['जानेवारी', 'फेब्रुवारी', 'मार्च', 'एप्रिल', 'मे', 'जून', 'जुलै', 'ऑगस्ट', 'सप्टेंबर', 'ऑक्टोबर', 'नोव्हेंबर', 'डिसेंबर'],
+    'hi': ['जनवरी', 'फ़रवरी', 'मार्च', 'अप्रैल', 'मई', 'जून', 'जुलाई', 'अगस्त', 'सितंबर', 'अक्टूबर', 'नवंबर', 'दिसंबर'],
+}
+MONTH_RX = re.compile(r'\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.? (\d{4})\b')
+MONTH_KEYS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+
+
+def months(text, lang):
+    """'Feb 2025' -> 'फेब्रुवारी 2025' (review dates)."""
+    return MONTH_RX.sub(lambda m: MONTHS[lang][MONTH_KEYS.index(m.group(1))] + ' ' + m.group(2), text)
+
+
 def local_href(href, lang):
     path = re.split(r'[?#]', href, maxsplit=1)[0]
     return '/' + lang + href if path in PAGES else href
@@ -147,9 +160,12 @@ def translate_page(doc, lang, path, origin):
             continue
         out = tr(text, lang)
         if out is None:
+            dated = months(text, lang)
+            if dated != text:
+                parts[k] = html.escape(dated, quote=False)
             MISSING.setdefault(lang, {}).setdefault(text.strip(), 'text')
             continue
-        parts[k] = html.escape(out, quote=False)
+        parts[k] = html.escape(months(out, lang), quote=False)
         prev = parts[k - 1] if k else ''
         # keep option values in English so the form logic and WhatsApp message stay the same
         if prev.startswith('<option') and 'value=' not in prev:
