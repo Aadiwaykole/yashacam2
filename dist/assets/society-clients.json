@@ -1,42 +1,90 @@
 [
   {
-    "name": "",
-    "location": ""
+    "name": "Signature Majestic Tower",
+    "location": "Balewadi"
   },
   {
-    "name": "",
-    "location": ""
+    "name": "VTP Leonara",
+    "location": "Mahalunge"
   },
   {
-    "name": "",
-    "location": ""
+    "name": "Xrbia Tower",
+    "location": "Chakan"
   },
   {
-    "name": "",
-    "location": ""
+    "name": "I Trend Tower",
+    "location": "Wakad"
   },
   {
-    "name": "",
-    "location": ""
+    "name": "AR Imperia",
+    "location": "Wakad"
   },
   {
-    "name": "",
-    "location": ""
+    "name": "51 Balewadi",
+    "location": "Balewadi"
   },
   {
-    "name": "",
-    "location": ""
+    "name": "Palash Ayush",
+    "location": "Chinchwad"
   },
   {
-    "name": "",
-    "location": ""
+    "name": "Roseland Society",
+    "location": "Pimple Saudagar"
   },
   {
-    "name": "",
-    "location": ""
+    "name": "Dwarka Lords Society",
+    "location": "Pimple Saudagar"
   },
   {
-    "name": "",
-    "location": ""
+    "name": "Laxmi Vrindavan Society",
+    "location": "Pimple Saudagar"
+  },
+  {
+    "name": "Park Titanium",
+    "location": "Park Street, Wakad"
+  },
+  {
+    "name": "Royal Majestic",
+    "location": "Shivraj Nagar"
+  },
+  {
+    "name": "Dwarka Suncrest Society",
+    "location": "Rahatani"
+  },
+  {
+    "name": "Sunshine Villa Rowhouse",
+    "location": "Rahatani"
+  },
+  {
+    "name": "Eclectica Homes Society",
+    "location": "Pimple Saudagar"
+  },
+  {
+    "name": "Favolosa Society",
+    "location": "Balewadi"
+  },
+  {
+    "name": "Aditya Shagun Society",
+    "location": "Bavdhan"
+  },
+  {
+    "name": "Regency Astra",
+    "location": "Baner"
+  },
+  {
+    "name": "Orbisoul Downtown",
+    "location": "Baner · commercial mall"
+  },
+  {
+    "name": "Pristine Prolife Phase 2",
+    "location": "Wakad"
+  },
+  {
+    "name": "Platinum Tower",
+    "location": "Wakad"
+  },
+  {
+    "name": "Twin Arc Society",
+    "location": "Punawale"
   }
 ]

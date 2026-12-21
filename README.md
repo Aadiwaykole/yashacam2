@@ -17,3 +17,47 @@ Import this repository, use the main branch, leave the build command empty, and 
 
 ## Before public launch
 Keep the repository and staging preview private. Confirm the business address, phone, latest reviews, service details, permissions for client logos and project photographs, and privacy of CCTV monitoring images. Confirm final mobile and desktop rendering. The current robots.txt prevents search indexing during review; update it only when the public site is approved. Verify all website links and integrations after deployment. The WhatsApp enquiry form prepares a message; no backend stores enquiries.
+
+## v2 changes (local copy only — not deployed)
+This folder is a separate copy of the live repo with no git remote, so nothing here reaches the client's GitHub or Render site.
+
+- **Images:** all photos converted to WebP (assets went from 22 MB to about 4 MB plus the new project photos); every `<img>` has width/height.
+- **Installation gallery** (`/projects/`): 44 real photos from Google and Justdial in `assets/projects/`, with filters for Commercial, Shops, Homes, Outdoor, Industrial, On-site installation and Monitoring. Live footage on monitors is blurred.
+- **Where we have worked:** a list of 40 societies, shops and companies with their areas (home page shows 6 per group, `/projects/#where-we-worked` shows all).
+- **Reviews:** 4 Justdial reviews added next to the Google ones, plus links to both listings. The trust strip shows 4.9★ Google (672) and 4.9★ Justdial (1,099).
+- **Client logo wall** (Army, Navy, Tata etc.) is hidden with `hidden data-pending-approval="client-logos"`. Remove that attribute only after written permission.
+- **Contact:** "Open now / Closed now" badge (India time, 8 AM–10 PM), labelled Call/WhatsApp bar on phones, directions for both offices, "Save our contact" vCard (`assets/yashacam-contact.vcf`).
+- **Quote form:** proper 10-digit Indian mobile check, new optional "When do you need it?" field.
+- **New page `/cctv-planner/`:** camera-count and storage estimators that end in a WhatsApp message. No prices.
+- **SEO (ready for launch):** share image (`assets/og-image.jpg`), LocalBusiness data on home and contact, `sitemap.xml`. `robots.txt` still blocks Google until launch.
+
+### To update later
+- Add a gallery photo: put a WebP in `dist/assets/projects/` and copy one `installation-card` button in `dist/projects/index.html`.
+- Add a site to "Where we have worked": add an `<li>` in the matching group (home page and projects page).
+- Change opening hours: the text in the pages plus the `8*60` / `22*60` values in `app.js`, and `openingHoursSpecification` in the JSON-LD.
+
+## v3 changes
+- Header/footer: logo icon (`assets/logo-mark.webp`, cut from the client's logo) with the full name "YashaCAM CCTV SERVICES"; hero shows "YashaCAM CCTV Services · Your Safety. Our Priority."
+- Housing society list replaced with the client's 22 societies (home, projects, housing-societies page, `assets/society-clients.json`).
+- Client logo wall shown again (client gave permission) with a note that logos belong to their owners.
+- Google and Justdial ratings side by side; review cards alternate Google / Justdial.
+- New page `/services/ai-smart-surveillance/` and an AI section on the home page (illustrated detection alerts, no product or price claims).
+- "Dependable security" section uses real YashaCAM installation photos instead of the stock image; buttons restyled with an arrow hover effect.
+
+## v4 redesign
+- Header: Services and Solutions dropdowns (hover, click, keyboard, Esc), "Request a Quote" button on wide screens, shadow on scroll; phone menu with expandable sections, call/WhatsApp/quote links and background scroll lock.
+- Home: first slide now says who and where ("Intelligent security. Professional protection."), slides change every 6.5 s, swipe and arrow-key support, "How we work" 6-step process, 3 more FAQs, smooth FAQ open/close, gentle scroll-in animations (off for reduced motion).
+- Service pages (12): benefits, "Suitable for", how it works, FAQ, service-specific WhatsApp button; CCTV pages also show real installation photos.
+- Products: search, reset, empty state, `?category=` links, "Suitable for" line and a WhatsApp link per product.
+- Solutions: anchors (#homes, #retail, #offices, #industrial, #institutions), typical needs and suitable equipment per property type, quote links with the property preselected.
+- Quote form: required markers; "Describe the problem" for repair/maintenance/upgrades; "Society / building name" for societies; hidden questions are left out of the WhatsApp message.
+- Phone bar: Call now | WhatsApp | Quote. Desktop WhatsApp button has a tooltip. Footer: more services and "Back to top".
+- SEO: canonical + og:url on every page, BreadcrumbList data on inner pages, Service data on service pages.
+- Protected and verified unchanged: "Where we have worked" (home and projects), the home AI section and the AI Smart Surveillance page.
+
+## v5 changes
+- Solutions page: a photo at the top of every property card (`assets/solutions/*.webp`). These are free Unsplash photos (Unsplash licence), marked on the page as illustrative, not YashaCAM work.
+- Housing society section (home, Solutions, Housing Societies page): new realistic photo `assets/housing-society-towers.webp` (Unsplash).
+- Home hero: the second logo/name badge was removed; the full name stays in the header.
+- "Install app" button above the WhatsApp button. Files: `manifest.webmanifest`, `sw.js` (pages always load fresh; only when offline is the saved home page shown), `assets/icons/`. Chrome/Edge/Android get a real install prompt; iPhone and other browsers get short instructions.
+- Projects page: new "Sites we've secured" section with 47 labelled handover photos from YashaCAM's Justdial listing (`assets/work/site-NN.webp`, NN = Justdial photo number). Shows 9 first, filters for Societies / Shops & businesses / Homes, opens in the photo viewer. To add one: drop a webp into `assets/work/` and copy one `work-card` button in `projects/index.html`.

@@ -2,13 +2,13 @@ const phone='917744913737';
 const menu=document.querySelector('.menu');
 menu?.addEventListener('click',()=>{const opened=document.querySelector('.links').classList.toggle('open');menu.setAttribute('aria-expanded',opened);menu.textContent=opened?'×':'☰'});
 document.querySelectorAll('[data-filter]').forEach(btn=>btn.addEventListener('click',()=>{const group=btn.closest('.filter-area');group.querySelectorAll('[data-filter]').forEach(x=>x.setAttribute('aria-pressed',String(x===btn)));group.querySelectorAll('[data-category]').forEach(x=>x.hidden=btn.dataset.filter!=='all'&&x.dataset.category!==btn.dataset.filter)}));
-document.querySelectorAll('form[data-quote]').forEach(form=>{const service=form.elements.service;const initial=new URLSearchParams(location.search).get('service');if(initial&&service){if(!Array.from(service.options).some(o=>o.value===initial)) service.add(new Option(initial,initial));service.value=initial}const cameras=form.querySelector('[data-cameras]');function update(){if(cameras)cameras.hidden=!/CCTV|Camera|DVR|NVR|Not sure/i.test(service.value)}service?.addEventListener('change',update);update();form.addEventListener('submit',e=>{e.preventDefault();if(!form.reportValidity())return;const lines=['Hello YashaCAM, I would like to request a quotation.'];for(const [k,v] of new FormData(form)){if(v&&(!(k==='Camera count')||!cameras?.hidden))lines.push((k==='service'?'Service':k)+': '+v)}window.open('https://wa.me/'+phone+'?text='+encodeURIComponent(lines.join('\n')),'_blank','noopener,noreferrer');const status=form.querySelector('[role=status]');if(status)status.textContent='Your enquiry is ready in WhatsApp. Review and send it there.'})});
+document.querySelectorAll('form[data-quote]').forEach(form=>{const service=form.elements.service;const initial=new URLSearchParams(location.search).get('service');if(initial&&service){if(!Array.from(service.options).some(o=>o.value===initial)) service.add(new Option(initial,initial));service.value=initial}const cameras=form.querySelector('[data-cameras]');function update(){if(cameras)cameras.hidden=!/CCTV|Camera|DVR|NVR|AI|Society|Not sure/i.test(service.value)}service?.addEventListener('change',update);update();form.addEventListener('submit',e=>{e.preventDefault();if(!form.reportValidity())return;const lines=['Hello YashaCAM, I would like to request a quotation.'];for(const [k,v] of new FormData(form)){if(v&&(!(k==='Camera count')||!cameras?.hidden))lines.push((k==='service'?'Service':k)+': '+v)}window.open('https://wa.me/'+phone+'?text='+encodeURIComponent(lines.join('\n')),'_blank','noopener,noreferrer');const status=form.querySelector('[role=status]');if(status)status.textContent='Your enquiry is ready in WhatsApp. Review and send it there.'})});
 const gallery=document.querySelector('#gallery-dialog');document.querySelector('[data-gallery]')?.addEventListener('click',()=>gallery.showModal());document.querySelector('[data-close]')?.addEventListener('click',()=>gallery.close());gallery?.addEventListener('click',e=>{if(e.target===gallery)gallery.close()});
 const installationDialog=document.querySelector('#installation-dialog');
 if(installationDialog){
  const cards=Array.from(document.querySelectorAll('[data-installation]'));
- let index=0, returnFocus=null;
- const visible=()=>cards.filter(card=>!card.hidden);
+ let index=0, returnFocus=null, group=null;
+ const visible=()=>cards.filter(card=>!card.hidden&&(!group||card.closest('.installation-grid')===group));
  const render=()=>{
   const active=visible(),card=active[index];if(!card)return;
   const photo=card.querySelector('.installation-photo').cloneNode(true);
@@ -18,7 +18,7 @@ if(installationDialog){
   installationDialog.querySelector('#installation-dialog-count').textContent=(index+1)+' of '+active.length;
  };
  const move=delta=>{const count=visible().length;if(count){index=(index+delta+count)%count;render()}};
- cards.forEach(card=>card.addEventListener('click',()=>{returnFocus=card;index=visible().indexOf(card);render();installationDialog.showModal()}));
+ cards.forEach(card=>card.addEventListener('click',()=>{returnFocus=card;group=card.closest('.installation-grid');index=visible().indexOf(card);render();installationDialog.showModal()}));
  installationDialog.querySelector('[data-installation-prev]').addEventListener('click',()=>move(-1));
  installationDialog.querySelector('[data-installation-next]').addEventListener('click',()=>move(1));
  installationDialog.querySelector('[data-installation-close]').addEventListener('click',()=>installationDialog.close());
@@ -31,14 +31,14 @@ if(heroCarousel){
  const slides=[...heroCarousel.querySelectorAll('.hero-slide')],dots=[...heroCarousel.querySelectorAll('[data-hero-dot]')];
  const heading=heroCarousel.querySelector('#hero-heading'),description=heroCarousel.querySelector('#hero-description'),explore=heroCarousel.querySelector('#hero-explore'),copy=heroCarousel.querySelector('.hero-copy'),pauseBtn=heroCarousel.querySelector('[data-hero-pause]');
  const content=[
-  {headline:['Advanced security.','Smarter surveillance.','Peace of mind.'],desc:'Professional CCTV surveillance, access control and automation solutions for homes, businesses and industries.',link:'/solutions/',label:'Explore Solutions'},
+  {headline:['Intelligent security.','Professional protection.','Since 2010.'],desc:'Professional CCTV installation, access control and security automation for homes, housing societies and businesses across Pune and beyond.',link:'/solutions/',label:'Explore Solutions'},
   {headline:['Industrial security.','Reliable surveillance.','Every day.'],desc:'Professional CCTV systems for factories, warehouses and commercial facilities.',link:'/services/cctv-installation/',label:'Explore CCTV Installation'},
   {headline:['Smarter homes.','Secure entrances.','Simpler living.'],desc:'Video door phones and intelligent security solutions for modern residences.',link:'/services/video-door-phones/',label:'Explore Home Security'}
  ];
  let i=0,timer=null,paused=window.matchMedia('(prefers-reduced-motion: reduce)').matches,focused=false;
  function clear(){if(timer){clearInterval(timer);timer=null}}
  function show(n){i=(n+slides.length)%slides.length;slides.forEach((s,j)=>s.classList.toggle('is-active',i===j));dots.forEach((dot,j)=>dot.setAttribute('aria-current',String(i===j)));const item=content[i];heading.replaceChildren(document.createTextNode(item.headline[0]),document.createElement('br'),document.createTextNode(item.headline[1]),document.createElement('br'));const accent=document.createElement('span');accent.textContent=item.headline[2];heading.append(accent);description.textContent=item.desc;explore.href=item.link;explore.textContent=item.label;copy.classList.remove('is-changing');void copy.offsetWidth;copy.classList.add('is-changing')}
- function restart(){clear();if(!paused&&!focused&&!document.hidden)timer=setInterval(()=>show(i+1),3000)}
+ function restart(){clear();if(!paused&&!focused&&!document.hidden)timer=setInterval(()=>show(i+1),6500)}
  function syncPause(){pauseBtn.textContent=paused?'▶':'Ⅱ';pauseBtn.setAttribute('aria-label',paused?'Play slideshow':'Pause slideshow');pauseBtn.title=paused?'Play slideshow':'Pause slideshow'}
  heroCarousel.querySelector('[data-hero-prev]').addEventListener('click',()=>{show(i-1);restart()});heroCarousel.querySelector('[data-hero-next]').addEventListener('click',()=>{show(i+1);restart()});dots.forEach((dot,j)=>dot.addEventListener('click',()=>{show(j);restart()}));
  pauseBtn.addEventListener('click',()=>{paused=!paused;syncPause();restart()});heroCarousel.addEventListener('focusin',e=>{focused=e.target.matches(':focus-visible');restart()});heroCarousel.addEventListener('focusout',e=>{if(!heroCarousel.contains(e.relatedTarget)){focused=false;restart()}});document.addEventListener('visibilitychange',restart);syncPause();restart();
@@ -69,7 +69,7 @@ if(requestedProperty){document.querySelectorAll('form[data-quote]').forEach(form
 const societyDetails=[...document.querySelectorAll('[data-societies]')];
 if(societyDetails.length){
  let societyData;
- const loadSocieties=()=>societyData ||= fetch('/assets/society-clients.json').then(response=>{if(!response.ok)throw Error('Portfolio unavailable');return response.json()}).then(items=>Array.isArray(items)?items.filter(x=>x&&typeof x.name==='string'&&x.name.trim()).slice(0,10):[]);
+ const loadSocieties=()=>societyData ||= fetch('/assets/society-clients.json').then(response=>{if(!response.ok)throw Error('Portfolio unavailable');return response.json()}).then(items=>Array.isArray(items)?items.filter(x=>x&&typeof x.name==='string'&&x.name.trim()).slice(0,40):[]);
  societyDetails.forEach(details=>details.addEventListener('toggle',async()=>{
   if(!details.open || details.dataset.loaded)return;
   const status=details.querySelector('.society-status'), list=details.querySelector('.society-list');
@@ -83,3 +83,165 @@ if(societyDetails.length){
   }catch(e){status.textContent='The portfolio is temporarily unavailable. Contact our team for society references.';societyData=undefined;}
  }));
 }
+
+/* ---- v2: Indian mobile number check (runs before the WhatsApp handler) ---- */
+document.querySelectorAll('form[data-quote]').forEach(form=>{
+ const phoneField=form.querySelector('[data-phone]');if(!phoneField)return;
+ const normalise=v=>{let d=v.replace(/\D/g,'');if(d.length===12&&d.startsWith('91'))d=d.slice(2);else if(d.length===11&&d.startsWith('0'))d=d.slice(1);return d};
+ const check=()=>{const d=normalise(phoneField.value);const ok=/^[6-9]\d{9}$/.test(d);
+  phoneField.setCustomValidity(ok||!phoneField.value?'':'Please enter a valid 10-digit Indian mobile number, for example 98765 43210.');return ok?d:null};
+ phoneField.addEventListener('input',check);phoneField.addEventListener('change',check);check();
+ form.addEventListener('submit',()=>{const d=check();if(d)phoneField.value='+91 '+d.slice(0,5)+' '+d.slice(5)},true);
+});
+
+/* ---- v2: open / closed status in India time (8 AM – 10 PM, every day) ---- */
+(function(){
+ const items=document.querySelectorAll('[data-open-status]');if(!items.length)return;
+ function update(){
+  const parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());
+  const h=+parts.find(p=>p.type==='hour').value%24, m=+parts.find(p=>p.type==='minute').value, mins=h*60+m;
+  const open=mins>=8*60&&mins<22*60;
+  items.forEach(el=>{el.textContent=open?'Open now · until 10 PM':'Closed now · opens 8 AM';el.classList.toggle('is-open',open);el.classList.toggle('is-closed',!open)});
+ }
+ update();setInterval(update,60000);
+})();
+
+/* ---- v2: CCTV planner (estimates only – no prices) ---- */
+(function(){
+ const PHONE='917744913737';
+ const waLink=text=>'https://wa.me/'+PHONE+'?text='+encodeURIComponent(text);
+ const clamp=(v,min,max)=>Math.min(max,Math.max(min,Math.round(+v||min)));
+ const cam=document.getElementById('camera-planner');
+ if(cam){
+  const base={flat:1,house:2,shop:2,office:2,society:4,factory:4}, perFloor={flat:0,house:1,shop:1,office:1,society:1,factory:1};
+  const names={flat:'Flat / apartment',house:'Independent house / bungalow',shop:'Shop / showroom',office:'Office',society:'Housing society',factory:'Factory / warehouse'};
+  const extraNames={counter:'cash counter',lift:'lift lobby / staircase',perimeter:'compound wall',store:'store room',backyard:'backyard / terrace'};
+  function calc(){
+   const f=cam.elements, type=f.type.value, ent=clamp(f.entrances.value,1,20), floors=clamp(f.floors.value,1,30), park=+f.parking.value;
+   const extras=[...cam.querySelectorAll('input[name=extra]:checked')];
+   let n=base[type]+(ent-1)+perFloor[type]*(floors-1)+park+extras.reduce((t,x)=>t+(+x.dataset.weight||1),0);
+   const low=Math.max(1,n), high=Math.max(low+1,Math.ceil(n*1.3));
+   const ch=[4,8,16,32,64].find(c=>c>=high)||'64+';
+   cam.elements.result.innerHTML='<strong>About '+low+'–'+high+' cameras</strong><span>A '+ch+'-channel recorder (DVR/NVR) would suit this setup.</span>';
+   const msg=['Hello YashaCAM, I used the CCTV planner on your website.','Property: '+names[type],'Entrances / gates: '+ent,'Floors: '+floors,
+    'Parking: '+['None','Small','Large'][park], extras.length?'Also cover: '+extras.map(x=>extraNames[x.value]).join(', '):null,
+    'Planner estimate: '+low+'–'+high+' cameras','Please suggest a suitable setup and quotation.'].filter(Boolean).join('\n');
+   cam.querySelector('[data-planner-wa]').href=waLink(msg);
+  }
+  cam.addEventListener('input',calc);cam.addEventListener('change',calc);cam.addEventListener('submit',e=>e.preventDefault());calc();
+ }
+ const st=document.getElementById('storage-planner');
+ if(st){
+  const rate={h265:{2:2,4:3,5:4,8:6},h264:{2:4,4:6,5:8,8:12}};
+  const disks=[0.5,1,2,3,4,6,8,10,12,16];
+  function calc(){
+   const f=st.elements, n=clamp(f.cameras.value,1,128), res=f.res.value, codec=f.codec.value, days=+f.days.value, duty=+f.mode.value;
+   const gbPerDay=rate[codec][res]*86400/8/1000*duty;           // per camera
+   const tb=gbPerDay*n*days/1000;
+   const disk=disks.find(d=>d>=tb*1.1);
+   const diskText=disk?(disk<1?'500 GB':disk+' TB')+' hard disk':'more than 16 TB – a multi-disk recorder';
+   st.elements.result.innerHTML='<strong>About '+(tb<1?Math.round(tb*1000)+' GB':tb.toFixed(1)+' TB')+' needed</strong><span>Suggested: '+diskText+' (≈ '+Math.round(gbPerDay*n)+' GB per day for all cameras).</span>';
+   const msg=['Hello YashaCAM, I used the storage planner on your website.','Cameras: '+n,'Resolution: '+res+' MP','Compression: '+(codec==='h265'?'H.265':'H.264 / not sure'),
+    'Keep recordings for: '+days+' days','Recording: '+(duty===1?'Continuous':'Motion-based'),'Estimate: '+diskText,'Please advise on a suitable recorder and quotation.'].join('\n');
+   st.querySelector('[data-planner-wa]').href=waLink(msg);
+  }
+  st.addEventListener('input',calc);st.addEventListener('change',calc);st.addEventListener('submit',e=>e.preventDefault());calc();
+ }
+})();
+
+
+/* ===== v4: header dropdowns, scroll state, mobile menu ===== */
+(function(){
+ const header=document.querySelector('.header'),links=document.querySelector('.links'),menuBtn=document.querySelector('.menu');
+ const items=[...document.querySelectorAll('.has-menu')];
+ const closeAll=except=>items.forEach(it=>{if(it!==except){it.classList.remove('open');it.querySelector('.submenu-toggle')?.setAttribute('aria-expanded','false')}});
+ items.forEach(it=>{const btn=it.querySelector('.submenu-toggle');
+  btn.addEventListener('click',e=>{e.stopPropagation();const open=!it.classList.contains('open');closeAll(it);it.classList.toggle('open',open);btn.setAttribute('aria-expanded',String(open));if(open&&!links.classList.contains('open'))it.querySelector('.submenu a')?.focus()});
+  it.addEventListener('keydown',e=>{if(e.key==='Escape'&&it.classList.contains('open')){it.classList.remove('open');btn.setAttribute('aria-expanded','false');btn.focus()}});
+  it.addEventListener('focusout',e=>{if(!it.contains(e.relatedTarget)&&!links.classList.contains('open')){it.classList.remove('open');btn.setAttribute('aria-expanded','false')}});
+ });
+ document.addEventListener('click',e=>{if(!e.target.closest('.has-menu'))closeAll()});
+ const onScroll=()=>header?.classList.toggle('is-scrolled',scrollY>8);onScroll();addEventListener('scroll',onScroll,{passive:true});
+ if(menuBtn&&links){
+  const sync=()=>{const open=links.classList.contains('open');document.documentElement.classList.toggle('menu-open',open);menuBtn.setAttribute('aria-label',open?'Close navigation':'Open navigation')};
+  menuBtn.addEventListener('click',sync);sync();
+  links.addEventListener('click',e=>{const a=e.target.closest('a');if(a&&links.classList.contains('open')&&(a.hash||a.pathname===location.pathname)){menuBtn.click()}});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&links.classList.contains('open')){menuBtn.click();menuBtn.focus()}});
+  matchMedia('(min-width:901px)').addEventListener('change',m=>{if(m.matches&&links.classList.contains('open'))menuBtn.click()});
+ }
+})();
+
+/* ===== v4: hero swipe + keyboard ===== */
+(function(){
+ const hero=document.querySelector('.hero-carousel');if(!hero)return;
+ const prev=hero.querySelector('[data-hero-prev]'),next=hero.querySelector('[data-hero-next]');let x0=null,y0=null;
+ hero.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
+ hero.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5)(dx<0?next:prev)?.click();x0=null},{passive:true});
+ hero.addEventListener('keydown',e=>{if(e.target.matches('input,textarea,select'))return;if(e.key==='ArrowRight'){next?.click()}else if(e.key==='ArrowLeft'){prev?.click()}});
+})();
+
+/* ===== v4: gentle reveal on scroll (editable sections only) ===== */
+(function(){
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
+ if(location.pathname.startsWith('/services/ai-smart-surveillance'))return;
+ const targets=[...document.querySelectorAll('main > section')].filter(s=>!s.matches('.hero,.hero-carousel,.pagehero,.trust,.ai-section,#where-we-worked')&&s.getBoundingClientRect().top>innerHeight);
+ targets.forEach(s=>s.classList.add('reveal'));
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('is-visible');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+ targets.forEach(s=>io.observe(s));
+})();
+
+/* ===== v4: product search, category link and reset ===== */
+(function(){
+ const search=document.querySelector('[data-product-search]');if(!search)return;
+ const area=search.closest('.wrap'),products=[...area.querySelectorAll('.product')],empty=area.querySelector('[data-product-empty]');
+ const filters=[...area.querySelectorAll('[data-filter]')];let cat='all';
+ const apply=()=>{const words=search.value.trim().toLowerCase().split(/\s+/).filter(Boolean).map(w=>new RegExp('(^|[^a-z0-9])'+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'i'));let shown=0;products.forEach(p=>{const t=p.textContent;const ok=(cat==='all'||p.dataset.category===cat)&&words.every(r=>r.test(t));p.hidden=!ok;if(ok)shown++});if(empty)empty.hidden=shown>0};
+ filters.forEach(b=>b.addEventListener('click',()=>{cat=b.dataset.filter;setTimeout(apply)}));
+ search.addEventListener('input',apply);
+ area.querySelectorAll('[data-product-reset]').forEach(b=>b.addEventListener('click',()=>{search.value='';cat='all';filters.forEach(f=>f.setAttribute('aria-pressed',String(f.dataset.filter==='all')));apply();search.focus()}));
+ const want=new URLSearchParams(location.search).get('category');const btn=filters.find(f=>f.dataset.filter===want);if(btn)btn.click();
+})();
+
+/* ===== v4: quote form shows only relevant questions ===== */
+document.querySelectorAll('form[data-quote]').forEach(form=>{
+ const service=form.elements.service,property=form.elements['Property type'];
+ const issue=form.querySelector('[data-issue]'),society=form.querySelector('[data-society]'),cameras=form.querySelector('[data-cameras]');
+ const setGroup=(el,show)=>{if(!el)return;el.hidden=!show;el.querySelectorAll('input,select,textarea').forEach(i=>i.disabled=!show)};
+ const update=()=>{const sv=service?.value||'',pv=property?.value||'';
+  setGroup(issue,/Repair|Maintenance|Upgrade/i.test(sv));
+  setGroup(society,/society/i.test(pv)||/Society/i.test(sv));
+  if(cameras)cameras.querySelectorAll('select').forEach(i=>i.disabled=cameras.hidden)};
+ service?.addEventListener('change',()=>setTimeout(update));property?.addEventListener('change',update);setTimeout(update);
+});
+
+/* ---- v5: install the site as an app (PWA) ---- */
+(()=>{
+ const btn=document.querySelector('[data-install-app]'),tip=document.querySelector('[data-install-tip]');
+ if('serviceWorker' in navigator&&location.protocol!=='file:')window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
+ if(!btn)return;
+ const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+ if(standalone)return;
+ let deferred=null;
+ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;btn.hidden=false});
+ window.addEventListener('appinstalled',()=>{btn.hidden=true;if(tip)tip.hidden=true;deferred=null});
+ const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ btn.hidden=false;
+ if(tip&&!ios)tip.querySelector('p').innerHTML='<b>Install YashaCAM</b>Open your browser menu (<b>⋮</b>) and choose <b>Install app</b> or <b>Add to Home screen</b>.';
+ btn.addEventListener('click',async()=>{
+  if(deferred){deferred.prompt();const r=await deferred.userChoice.catch(()=>null);if(r&&r.outcome==='accepted')btn.hidden=true;deferred=null;return}
+  if(tip){tip.hidden=!tip.hidden;if(!tip.hidden)tip.querySelector('button').focus()}
+ });
+ tip&&tip.querySelector('[data-install-tip-close]').addEventListener('click',()=>{tip.hidden=true;btn.focus()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&tip&&!tip.hidden){tip.hidden=true;btn.focus()}});
+})();
+
+
+/* ---- v5: site photo wall, show first 9 until expanded ---- */
+(()=>{
+ const sec=document.getElementById('sites-we-secured');if(!sec)return;
+ const cards=[...sec.querySelectorAll('.work-card')],more=sec.querySelector('[data-work-more]');let open=false;const LIMIT=9;
+ const apply=()=>{let shown=0;cards.forEach(c=>{if(c.hidden){c.removeAttribute('data-collapsed');return}shown++;c.toggleAttribute('data-collapsed',!open&&shown>LIMIT)});more.parentElement.hidden=shown<=LIMIT;more.textContent=open?'Show fewer photos':'Show all site photos';more.setAttribute('aria-expanded',String(open))};
+ more.addEventListener('click',()=>{open=!open;apply();if(!open)sec.scrollIntoView({block:'start'})});
+ sec.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>setTimeout(apply)));
+ apply();
+})();
