@@ -61,3 +61,14 @@ This folder is a separate copy of the live repo with no git remote, so nothing h
 - Home hero: the second logo/name badge was removed; the full name stays in the header.
 - "Install app" button above the WhatsApp button. Files: `manifest.webmanifest`, `sw.js` (pages always load fresh; only when offline is the saved home page shown), `assets/icons/`. Chrome/Edge/Android get a real install prompt; iPhone and other browsers get short instructions.
 - Projects page: new "Sites we've secured" section with 47 labelled handover photos from YashaCAM's Justdial listing (`assets/work/site-NN.webp`, NN = Justdial photo number). Shows 9 first, filters for Societies / Shops & businesses / Homes, opens in the photo viewer. To add one: drop a webp into `assets/work/` and copy one `work-card` button in `projects/index.html`.
+
+## Marathi and Hindi pages
+
+Six key pages also exist in Marathi (`/mr/`) and Hindi (`/hi/`): Home, Services, Solutions, Contact, About and Projects.
+A language switch (English | मराठी | हिंदी) sits in the dark bar at the top of every page.
+
+- **Translations** live in `i18n/strings-*.tsv` (columns: English, Marathi, Hindi). Open them in Excel or Google Sheets to review or correct wording.
+- **Rebuild** after changing a translation or an English page: `python i18n/build_i18n.py`. It regenerates `dist/mr/` and `dist/hi/`, the language switch, the Google language tags, the sitemap entries and the script text in `app.js`.
+- **Kept in English on purpose:** company, client, society and place names, addresses, phone numbers, emails, and customers' own review quotes. `i18n/untranslated.txt` lists everything left in English after each build.
+- **WhatsApp:** the quote form message uses Marathi/Hindi labels; the chosen options (service, property type) stay in English so the owner sees the same values from every page.
+- Pages not yet translated (service detail pages, products, planner, privacy) link from the switch to the Marathi/Hindi home page.

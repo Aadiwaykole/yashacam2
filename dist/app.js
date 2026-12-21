@@ -1,8 +1,14 @@
+/* i18n:start */
+const __LANG=(document.documentElement.lang||"en").slice(0,2);
+const __I18N={"mr": {"Property type": "जागेचा प्रकार", "Office": "ऑफिस", "Housing society": "हाउसिंग सोसायटी", "Camera count": "कॅमेऱ्यांची संख्या", "Location": "ठिकाण", "Additional requirements": "इतर गरजा", "Switch to dark mode": "डार्क मोड वापरा", "Switch to light mode": "लाइट मोड वापरा", "Pause slideshow": "स्लाइडशो थांबवा", "Play slideshow": "स्लाइडशो सुरू करा", "Intelligent security.": "स्मार्ट सुरक्षा.", "Professional protection.": "व्यावसायिक संरक्षण.", "Since 2010.": "2010 पासून.", "Professional CCTV installation, access control and security automation for homes, housing societies and businesses across Pune and beyond.": "पुणे व परिसरातील घरे, हाउसिंग सोसायट्या आणि व्यवसायांसाठी व्यावसायिक CCTV बसवणे, ॲक्सेस कंट्रोल आणि सुरक्षा ऑटोमेशन.", "Explore Solutions": "उपाय पहा", "Industrial security.": "औद्योगिक सुरक्षा.", "Reliable surveillance.": "विश्वासार्ह निगराणी.", "Every day.": "दररोज.", "Professional CCTV systems for factories, warehouses and commercial facilities.": "कारखाने, गोदामे आणि व्यावसायिक जागांसाठी व्यावसायिक CCTV यंत्रणा.", "Explore CCTV Installation": "CCTV बसवणे पहा", "Smarter homes.": "स्मार्ट घरे.", "Secure entrances.": "सुरक्षित प्रवेशद्वार.", "Simpler living.": "सोपे जगणे.", "Video door phones and intelligent security solutions for modern residences.": "आधुनिक घरांसाठी व्हिडिओ डोअर फोन आणि स्मार्ट सुरक्षा सोल्युशन्स.", "Explore Home Security": "घर सुरक्षा पहा", "Society client references are available on request. The approved portfolio will be added here.": "सोसायटी ग्राहकांचे संदर्भ मागणीनुसार उपलब्ध आहेत. मंजूर यादी येथे जोडली जाईल.", "Show all site photos": "सर्व फोटो दाखवा", "Show fewer photos": "कमी फोटो दाखवा", "Hello YashaCAM, I would like to request a quotation.": "नमस्कार YashaCAM, मला कोटेशन हवे आहे.", "Name": "नाव", "Phone": "मोबाईल", "Service": "सेवा", "Problem": "समस्या", "Society": "सोसायटी", "Timeline": "कधी हवे", "Your enquiry is ready in WhatsApp. Review and send it there.": "तुमचा मेसेज WhatsApp मध्ये तयार आहे. तपासून तिथूनच पाठवा.", "Please enter a valid 10-digit Indian mobile number, for example 98765 43210.": "कृपया योग्य 10 अंकी मोबाईल नंबर टाका, उदा. 98765 43210.", "Open now · until 10 PM": "आता सुरू · रात्री 10 पर्यंत", "Closed now · opens 8 AM": "आता बंद · सकाळी 8 ला सुरू", "Loading society portfolio…": "सोसायटी यादी लोड होत आहे…", "Portfolio unavailable": "यादी उपलब्ध नाही", "The portfolio is temporarily unavailable. Contact our team for society references.": "यादी सध्या उपलब्ध नाही. सोसायटी संदर्भांसाठी आमच्या टीमशी संपर्क करा.", "<b>Install YashaCAM</b>Open your browser menu (<b>⋮</b>) and choose <b>Install app</b> or <b>Add to Home screen</b>.": "<b>YashaCAM इन्स्टॉल करा</b>ब्राउझरचा मेनू (<b>⋮</b>) उघडा आणि <b>Install app</b> किंवा <b>Add to Home screen</b> निवडा.", " of ": " / ", "Open navigation": "मेनू उघडा", "Close navigation": "मेनू बंद करा"}, "hi": {"Property type": "जगह का प्रकार", "Office": "ऑफ़िस", "Housing society": "हाउसिंग सोसाइटी", "Camera count": "कैमरों की संख्या", "Location": "जगह", "Additional requirements": "अन्य ज़रूरतें", "Switch to dark mode": "डार्क मोड चालू करें", "Switch to light mode": "लाइट मोड चालू करें", "Pause slideshow": "स्लाइडशो रोकें", "Play slideshow": "स्लाइडशो चलाएँ", "Intelligent security.": "स्मार्ट सुरक्षा.", "Professional protection.": "प्रोफ़ेशनल सुरक्षा.", "Since 2010.": "2010 से.", "Professional CCTV installation, access control and security automation for homes, housing societies and businesses across Pune and beyond.": "पुणे और आसपास के घरों, हाउसिंग सोसाइटियों और कारोबारों के लिए प्रोफ़ेशनल CCTV इंस्टॉलेशन, एक्सेस कंट्रोल और सिक्योरिटी ऑटोमेशन.", "Explore Solutions": "समाधान देखें", "Industrial security.": "औद्योगिक सुरक्षा.", "Reliable surveillance.": "भरोसेमंद निगरानी.", "Every day.": "हर दिन.", "Professional CCTV systems for factories, warehouses and commercial facilities.": "फ़ैक्ट्रियों, गोदामों और कमर्शियल जगहों के लिए प्रोफ़ेशनल CCTV सिस्टम.", "Explore CCTV Installation": "CCTV इंस्टॉलेशन देखें", "Smarter homes.": "स्मार्ट घर.", "Secure entrances.": "सुरक्षित प्रवेश द्वार.", "Simpler living.": "आसान ज़िंदगी.", "Video door phones and intelligent security solutions for modern residences.": "आधुनिक घरों के लिए वीडियो डोर फ़ोन और स्मार्ट सिक्योरिटी समाधान.", "Explore Home Security": "होम सिक्योरिटी देखें", "Society client references are available on request. The approved portfolio will be added here.": "सोसाइटी ग्राहकों के रेफ़रेंस माँगने पर उपलब्ध हैं. मंज़ूर सूची यहाँ जोड़ी जाएगी.", "Show all site photos": "सभी फ़ोटो दिखाएँ", "Show fewer photos": "कम फ़ोटो दिखाएँ", "Hello YashaCAM, I would like to request a quotation.": "नमस्ते YashaCAM, मुझे कोटेशन चाहिए.", "Name": "नाम", "Phone": "मोबाइल", "Service": "सेवा", "Problem": "समस्या", "Society": "सोसाइटी", "Timeline": "कब चाहिए", "Your enquiry is ready in WhatsApp. Review and send it there.": "आपका मैसेज WhatsApp में तैयार है. देखकर वहीं से भेजें.", "Please enter a valid 10-digit Indian mobile number, for example 98765 43210.": "कृपया सही 10 अंकों का मोबाइल नंबर डालें, जैसे 98765 43210.", "Open now · until 10 PM": "अभी खुला · रात 10 बजे तक", "Closed now · opens 8 AM": "अभी बंद · सुबह 8 बजे खुलेगा", "Loading society portfolio…": "सोसाइटी सूची लोड हो रही है…", "Portfolio unavailable": "सूची उपलब्ध नहीं", "The portfolio is temporarily unavailable. Contact our team for society references.": "सूची अभी उपलब्ध नहीं है. सोसाइटी रेफ़रेंस के लिए हमारी टीम से संपर्क करें.", "<b>Install YashaCAM</b>Open your browser menu (<b>⋮</b>) and choose <b>Install app</b> or <b>Add to Home screen</b>.": "<b>YashaCAM इंस्टॉल करें</b>ब्राउज़र का मेनू (<b>⋮</b>) खोलें और <b>Install app</b> या <b>Add to Home screen</b> चुनें.", " of ": " / ", "Open navigation": "मेनू खोलें", "Close navigation": "मेनू बंद करें"}};
+const __t=s=>(__I18N[__LANG]&&__I18N[__LANG][s])||s;
+const __L=h=>__LANG!=="en"&&["/", "/services/", "/solutions/", "/contact/", "/about/", "/projects/"].includes(h.split(/[?#]/)[0])?"/"+__LANG+h:h;
+/* i18n:end */
 const phone='917744913737';
 const menu=document.querySelector('.menu');
 menu?.addEventListener('click',()=>{const opened=document.querySelector('.links').classList.toggle('open');menu.setAttribute('aria-expanded',opened);menu.textContent=opened?'×':'☰'});
 document.querySelectorAll('[data-filter]').forEach(btn=>btn.addEventListener('click',()=>{const group=btn.closest('.filter-area');group.querySelectorAll('[data-filter]').forEach(x=>x.setAttribute('aria-pressed',String(x===btn)));group.querySelectorAll('[data-category]').forEach(x=>x.hidden=btn.dataset.filter!=='all'&&x.dataset.category!==btn.dataset.filter)}));
-document.querySelectorAll('form[data-quote]').forEach(form=>{const service=form.elements.service;const initial=new URLSearchParams(location.search).get('service');if(initial&&service){if(!Array.from(service.options).some(o=>o.value===initial)) service.add(new Option(initial,initial));service.value=initial}const cameras=form.querySelector('[data-cameras]');function update(){if(cameras)cameras.hidden=!/CCTV|Camera|DVR|NVR|AI|Society|Not sure/i.test(service.value)}service?.addEventListener('change',update);update();form.addEventListener('submit',e=>{e.preventDefault();if(!form.reportValidity())return;const lines=['Hello YashaCAM, I would like to request a quotation.'];for(const [k,v] of new FormData(form)){if(v&&(!(k==='Camera count')||!cameras?.hidden))lines.push((k==='service'?'Service':k)+': '+v)}window.open('https://wa.me/'+phone+'?text='+encodeURIComponent(lines.join('\n')),'_blank','noopener,noreferrer');const status=form.querySelector('[role=status]');if(status)status.textContent='Your enquiry is ready in WhatsApp. Review and send it there.'})});
+document.querySelectorAll('form[data-quote]').forEach(form=>{const service=form.elements.service;const initial=new URLSearchParams(location.search).get('service');if(initial&&service){if(!Array.from(service.options).some(o=>o.value===initial)) service.add(new Option(initial,initial));service.value=initial}const cameras=form.querySelector('[data-cameras]');function update(){if(cameras)cameras.hidden=!/CCTV|Camera|DVR|NVR|AI|Society|Not sure/i.test(service.value)}service?.addEventListener('change',update);update();form.addEventListener('submit',e=>{e.preventDefault();if(!form.reportValidity())return;const lines=[__t('Hello YashaCAM, I would like to request a quotation.')];for(const [k,v] of new FormData(form)){if(v&&(!(k==='Camera count')||!cameras?.hidden))lines.push(__t(k==='service'?'Service':k)+': '+v)}window.open('https://wa.me/'+phone+'?text='+encodeURIComponent(lines.join('\n')),'_blank','noopener,noreferrer');const status=form.querySelector('[role=status]');if(status)status.textContent=__t('Your enquiry is ready in WhatsApp. Review and send it there.')})});
 const gallery=document.querySelector('#gallery-dialog');document.querySelector('[data-gallery]')?.addEventListener('click',()=>gallery.showModal());document.querySelector('[data-close]')?.addEventListener('click',()=>gallery.close());gallery?.addEventListener('click',e=>{if(e.target===gallery)gallery.close()});
 const installationDialog=document.querySelector('#installation-dialog');
 if(installationDialog){
@@ -15,7 +21,7 @@ if(installationDialog){
   installationDialog.querySelector('#installation-dialog-photo').replaceChildren(photo);
   installationDialog.querySelector('#installation-dialog-title').textContent=card.querySelector('strong').textContent;
   installationDialog.querySelector('#installation-dialog-category').textContent=card.querySelector('small').textContent;
-  installationDialog.querySelector('#installation-dialog-count').textContent=(index+1)+' of '+active.length;
+  installationDialog.querySelector('#installation-dialog-count').textContent=(index+1)+__t(' of ')+active.length;
  };
  const move=delta=>{const count=visible().length;if(count){index=(index+delta+count)%count;render()}};
  cards.forEach(card=>card.addEventListener('click',()=>{returnFocus=card;group=card.closest('.installation-grid');index=visible().indexOf(card);render();installationDialog.showModal()}));
@@ -35,11 +41,12 @@ if(heroCarousel){
   {headline:['Industrial security.','Reliable surveillance.','Every day.'],desc:'Professional CCTV systems for factories, warehouses and commercial facilities.',link:'/services/cctv-installation/',label:'Explore CCTV Installation'},
   {headline:['Smarter homes.','Secure entrances.','Simpler living.'],desc:'Video door phones and intelligent security solutions for modern residences.',link:'/services/video-door-phones/',label:'Explore Home Security'}
  ];
+ content.forEach(c=>{c.headline=c.headline.map(__t);c.desc=__t(c.desc);c.label=__t(c.label);c.link=__L(c.link)});
  let i=0,timer=null,paused=window.matchMedia('(prefers-reduced-motion: reduce)').matches,focused=false;
  function clear(){if(timer){clearInterval(timer);timer=null}}
  function show(n){i=(n+slides.length)%slides.length;slides.forEach((s,j)=>s.classList.toggle('is-active',i===j));dots.forEach((dot,j)=>dot.setAttribute('aria-current',String(i===j)));const item=content[i];heading.replaceChildren(document.createTextNode(item.headline[0]),document.createElement('br'),document.createTextNode(item.headline[1]),document.createElement('br'));const accent=document.createElement('span');accent.textContent=item.headline[2];heading.append(accent);description.textContent=item.desc;explore.href=item.link;explore.textContent=item.label;copy.classList.remove('is-changing');void copy.offsetWidth;copy.classList.add('is-changing')}
  function restart(){clear();if(!paused&&!focused&&!document.hidden)timer=setInterval(()=>show(i+1),6500)}
- function syncPause(){pauseBtn.textContent=paused?'▶':'Ⅱ';pauseBtn.setAttribute('aria-label',paused?'Play slideshow':'Pause slideshow');pauseBtn.title=paused?'Play slideshow':'Pause slideshow'}
+ function syncPause(){pauseBtn.textContent=paused?'▶':'Ⅱ';pauseBtn.setAttribute('aria-label',__t(paused?'Play slideshow':'Pause slideshow'));pauseBtn.title=__t(paused?'Play slideshow':'Pause slideshow')}
  heroCarousel.querySelector('[data-hero-prev]').addEventListener('click',()=>{show(i-1);restart()});heroCarousel.querySelector('[data-hero-next]').addEventListener('click',()=>{show(i+1);restart()});dots.forEach((dot,j)=>dot.addEventListener('click',()=>{show(j);restart()}));
  pauseBtn.addEventListener('click',()=>{paused=!paused;syncPause();restart()});heroCarousel.addEventListener('focusin',e=>{focused=e.target.matches(':focus-visible');restart()});heroCarousel.addEventListener('focusout',e=>{if(!heroCarousel.contains(e.relatedTarget)){focused=false;restart()}});document.addEventListener('visibilitychange',restart);syncPause();restart();
 }
@@ -49,8 +56,8 @@ if(themeToggle){
  function syncTheme(){
   const dark=document.documentElement.dataset.theme==='dark';
   themeToggle.setAttribute('aria-pressed',String(dark));
-  themeToggle.setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode');
-  themeToggle.title=dark?'Switch to light mode':'Switch to dark mode';
+  themeToggle.setAttribute('aria-label',dark?__t('Switch to light mode'):__t('Switch to dark mode'));
+  themeToggle.title=dark?__t('Switch to light mode'):__t('Switch to dark mode');
  }
  themeToggle.addEventListener('click',()=>{
   const next=document.documentElement.dataset.theme==='dark'?'light':'dark';
@@ -69,18 +76,18 @@ if(requestedProperty){document.querySelectorAll('form[data-quote]').forEach(form
 const societyDetails=[...document.querySelectorAll('[data-societies]')];
 if(societyDetails.length){
  let societyData;
- const loadSocieties=()=>societyData ||= fetch('/assets/society-clients.json').then(response=>{if(!response.ok)throw Error('Portfolio unavailable');return response.json()}).then(items=>Array.isArray(items)?items.filter(x=>x&&typeof x.name==='string'&&x.name.trim()).slice(0,40):[]);
+ const loadSocieties=()=>societyData ||= fetch('/assets/society-clients.json').then(response=>{if(!response.ok)throw Error(__t('Portfolio unavailable'));return response.json()}).then(items=>Array.isArray(items)?items.filter(x=>x&&typeof x.name==='string'&&x.name.trim()).slice(0,40):[]);
  societyDetails.forEach(details=>details.addEventListener('toggle',async()=>{
   if(!details.open || details.dataset.loaded)return;
   const status=details.querySelector('.society-status'), list=details.querySelector('.society-list');
-  status.textContent='Loading society portfolio…';
+  status.textContent=__t('Loading society portfolio…');
   try{
    const entries=await loadSocieties();
    if(!entries.length){status.textContent='Society client references are available on request. The approved portfolio will be added here.';details.dataset.loaded='true';return}
    list.replaceChildren();
    entries.forEach(entry=>{const item=document.createElement('li'),name=document.createElement('strong');name.textContent=entry.name.trim();item.append(name);if(typeof entry.location==='string'&&entry.location.trim()){const locationLabel=document.createElement('small');locationLabel.textContent=entry.location.trim();item.append(locationLabel)}list.append(item)});
    list.hidden=false;status.hidden=true;details.dataset.loaded='true';
-  }catch(e){status.textContent='The portfolio is temporarily unavailable. Contact our team for society references.';societyData=undefined;}
+  }catch(e){status.textContent=__t('The portfolio is temporarily unavailable. Contact our team for society references.');societyData=undefined;}
  }));
 }
 
@@ -89,7 +96,7 @@ document.querySelectorAll('form[data-quote]').forEach(form=>{
  const phoneField=form.querySelector('[data-phone]');if(!phoneField)return;
  const normalise=v=>{let d=v.replace(/\D/g,'');if(d.length===12&&d.startsWith('91'))d=d.slice(2);else if(d.length===11&&d.startsWith('0'))d=d.slice(1);return d};
  const check=()=>{const d=normalise(phoneField.value);const ok=/^[6-9]\d{9}$/.test(d);
-  phoneField.setCustomValidity(ok||!phoneField.value?'':'Please enter a valid 10-digit Indian mobile number, for example 98765 43210.');return ok?d:null};
+  phoneField.setCustomValidity(ok||!phoneField.value?'':__t('Please enter a valid 10-digit Indian mobile number, for example 98765 43210.'));return ok?d:null};
  phoneField.addEventListener('input',check);phoneField.addEventListener('change',check);check();
  form.addEventListener('submit',()=>{const d=check();if(d)phoneField.value='+91 '+d.slice(0,5)+' '+d.slice(5)},true);
 });
@@ -101,7 +108,7 @@ document.querySelectorAll('form[data-quote]').forEach(form=>{
   const parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());
   const h=+parts.find(p=>p.type==='hour').value%24, m=+parts.find(p=>p.type==='minute').value, mins=h*60+m;
   const open=mins>=8*60&&mins<22*60;
-  items.forEach(el=>{el.textContent=open?'Open now · until 10 PM':'Closed now · opens 8 AM';el.classList.toggle('is-open',open);el.classList.toggle('is-closed',!open)});
+  items.forEach(el=>{el.textContent=__t(open?'Open now · until 10 PM':'Closed now · opens 8 AM');el.classList.toggle('is-open',open);el.classList.toggle('is-closed',!open)});
  }
  update();setInterval(update,60000);
 })();
@@ -163,11 +170,11 @@ document.querySelectorAll('form[data-quote]').forEach(form=>{
  document.addEventListener('click',e=>{if(!e.target.closest('.has-menu'))closeAll()});
  const onScroll=()=>header?.classList.toggle('is-scrolled',scrollY>8);onScroll();addEventListener('scroll',onScroll,{passive:true});
  if(menuBtn&&links){
-  const sync=()=>{const open=links.classList.contains('open');document.documentElement.classList.toggle('menu-open',open);menuBtn.setAttribute('aria-label',open?'Close navigation':'Open navigation')};
+  const sync=()=>{const open=links.classList.contains('open');document.documentElement.classList.toggle('menu-open',open);menuBtn.setAttribute('aria-label',open?__t('Close navigation'):__t('Open navigation'))};
   menuBtn.addEventListener('click',sync);sync();
   links.addEventListener('click',e=>{const a=e.target.closest('a');if(a&&links.classList.contains('open')&&(a.hash||a.pathname===location.pathname)){menuBtn.click()}});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&links.classList.contains('open')){menuBtn.click();menuBtn.focus()}});
-  matchMedia('(min-width:901px)').addEventListener('change',m=>{if(m.matches&&links.classList.contains('open'))menuBtn.click()});
+  matchMedia('(min-width:900.02px)').addEventListener('change',m=>{if(m.matches&&links.classList.contains('open'))menuBtn.click()});
  }
 })();
 
@@ -226,7 +233,7 @@ document.querySelectorAll('form[data-quote]').forEach(form=>{
  window.addEventListener('appinstalled',()=>{btn.hidden=true;if(tip)tip.hidden=true;deferred=null});
  const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
  btn.hidden=false;
- if(tip&&!ios)tip.querySelector('p').innerHTML='<b>Install YashaCAM</b>Open your browser menu (<b>⋮</b>) and choose <b>Install app</b> or <b>Add to Home screen</b>.';
+ if(tip&&!ios)tip.querySelector('p').innerHTML=__t('<b>Install YashaCAM</b>Open your browser menu (<b>⋮</b>) and choose <b>Install app</b> or <b>Add to Home screen</b>.');
  btn.addEventListener('click',async()=>{
   if(deferred){deferred.prompt();const r=await deferred.userChoice.catch(()=>null);if(r&&r.outcome==='accepted')btn.hidden=true;deferred=null;return}
   if(tip){tip.hidden=!tip.hidden;if(!tip.hidden)tip.querySelector('button').focus()}
@@ -240,7 +247,7 @@ document.querySelectorAll('form[data-quote]').forEach(form=>{
 (()=>{
  const sec=document.getElementById('sites-we-secured');if(!sec)return;
  const cards=[...sec.querySelectorAll('.work-card')],more=sec.querySelector('[data-work-more]');let open=false;const LIMIT=9;
- const apply=()=>{let shown=0;cards.forEach(c=>{if(c.hidden){c.removeAttribute('data-collapsed');return}shown++;c.toggleAttribute('data-collapsed',!open&&shown>LIMIT)});more.parentElement.hidden=shown<=LIMIT;more.textContent=open?'Show fewer photos':'Show all site photos';more.setAttribute('aria-expanded',String(open))};
+ const apply=()=>{let shown=0;cards.forEach(c=>{if(c.hidden){c.removeAttribute('data-collapsed');return}shown++;c.toggleAttribute('data-collapsed',!open&&shown>LIMIT)});more.parentElement.hidden=shown<=LIMIT;more.textContent=__t(open?'Show fewer photos':'Show all site photos');more.setAttribute('aria-expanded',String(open))};
  more.addEventListener('click',()=>{open=!open;apply();if(!open)sec.scrollIntoView({block:'start'})});
  sec.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>setTimeout(apply)));
  apply();

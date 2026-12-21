@@ -1,0 +1,33 @@
+# English	Marathi	Hindi
+# Text the site's script (app.js) shows: form messages, WhatsApp message labels, status badge.
+Hello YashaCAM, I would like to request a quotation.	नमस्कार YashaCAM, मला कोटेशन हवे आहे.	नमस्ते YashaCAM, मुझे कोटेशन चाहिए.
+Name	नाव	नाम
+Phone	मोबाईल	मोबाइल
+Service	सेवा	सेवा
+Problem	समस्या	समस्या
+Society	सोसायटी	सोसाइटी
+Timeline	कधी हवे	कब चाहिए
+Your enquiry is ready in WhatsApp. Review and send it there.	तुमचा मेसेज WhatsApp मध्ये तयार आहे. तपासून तिथूनच पाठवा.	आपका मैसेज WhatsApp में तैयार है. देखकर वहीं से भेजें.
+Please enter a valid 10-digit Indian mobile number, for example 98765 43210.	कृपया योग्य 10 अंकी मोबाईल नंबर टाका, उदा. 98765 43210.	कृपया सही 10 अंकों का मोबाइल नंबर डालें, जैसे 98765 43210.
+Open now · until 10 PM	आता सुरू · रात्री 10 पर्यंत	अभी खुला · रात 10 बजे तक
+Closed now · opens 8 AM	आता बंद · सकाळी 8 ला सुरू	अभी बंद · सुबह 8 बजे खुलेगा
+Loading society portfolio…	सोसायटी यादी लोड होत आहे…	सोसाइटी सूची लोड हो रही है…
+Portfolio unavailable	यादी उपलब्ध नाही	सूची उपलब्ध नहीं
+The portfolio is temporarily unavailable. Contact our team for society references.	यादी सध्या उपलब्ध नाही. सोसायटी संदर्भांसाठी आमच्या टीमशी संपर्क करा.	सूची अभी उपलब्ध नहीं है. सोसाइटी रेफ़रेंस के लिए हमारी टीम से संपर्क करें.
+<b>Install YashaCAM</b>Open your browser menu (<b>⋮</b>) and choose <b>Install app</b> or <b>Add to Home screen</b>.	<b>YashaCAM इन्स्टॉल करा</b>ब्राउझरचा मेनू (<b>⋮</b>) उघडा आणि <b>Install app</b> किंवा <b>Add to Home screen</b> निवडा.	<b>YashaCAM इंस्टॉल करें</b>ब्राउज़र का मेनू (<b>⋮</b>) खोलें और <b>Install app</b> या <b>Add to Home screen</b> चुनें.
+ of 	 / 	 / 
+# Patterns: "~ " at the start means a pattern; {x} is the name or place, kept in English.
+~ CCTV monitor showing camera views at {x}	{x} येथील CCTV मॉनिटरवरील कॅमेरा दृश्ये	{x} में CCTV मॉनिटर पर कैमरा व्यू
+~ CCTV monitor at a YashaCAM installation in {x}	{x} येथील YashaCAM कामातील CCTV मॉनिटर	{x} में YashaCAM के काम का CCTV मॉनिटर
+~ Installation at {x}	{x} येथे बसवणी	{x} में इंस्टॉलेशन
+Open navigation	मेनू उघडा	मेनू खोलें
+Close navigation	मेनू बंद करा	मेनू बंद करें
+# Pre-filled WhatsApp messages on buttons
+Hello YashaCAM, I would like to discuss my security requirements.	नमस्कार YashaCAM, मला माझ्या सुरक्षेच्या गरजांबद्दल बोलायचे आहे.	नमस्ते YashaCAM, मुझे अपनी सुरक्षा ज़रूरतों के बारे में बात करनी है.
+Hello YashaCAM, I would like to discuss my security requirements and request a quotation.	नमस्कार YashaCAM, मला माझ्या सुरक्षेच्या गरजांबद्दल बोलायचे आहे आणि कोटेशन हवे आहे.	नमस्ते YashaCAM, मुझे अपनी सुरक्षा ज़रूरतों के बारे में बात करनी है और कोटेशन चाहिए.
+Hello YashaCAM, I am interested in AI smart CCTV cameras (human/vehicle detection, mobile alerts). Please guide me.	नमस्कार YashaCAM, मला AI स्मार्ट CCTV कॅमेऱ्यांमध्ये (माणूस/वाहन ओळख, मोबाईल अलर्ट) रस आहे. कृपया मार्गदर्शन करा.	नमस्ते YashaCAM, मुझे AI स्मार्ट CCTV कैमरों (इंसान/वाहन पहचान, मोबाइल अलर्ट) में दिलचस्पी है. कृपया मार्गदर्शन करें.
+Hello YashaCAM, I need security for my homes & apartments property. Please guide me.	नमस्कार YashaCAM, मला माझ्या घर / फ्लॅटसाठी सुरक्षा हवी आहे. कृपया मार्गदर्शन करा.	नमस्ते YashaCAM, मुझे अपने घर / फ़्लैट के लिए सुरक्षा चाहिए. कृपया मार्गदर्शन करें.
+Hello YashaCAM, I need security for my retail & showrooms property. Please guide me.	नमस्कार YashaCAM, मला माझ्या दुकान / शोरूमसाठी सुरक्षा हवी आहे. कृपया मार्गदर्शन करा.	नमस्ते YashaCAM, मुझे अपनी दुकान / शोरूम के लिए सुरक्षा चाहिए. कृपया मार्गदर्शन करें.
+Hello YashaCAM, I need security for my corporate offices property. Please guide me.	नमस्कार YashaCAM, मला माझ्या ऑफिससाठी सुरक्षा हवी आहे. कृपया मार्गदर्शन करा.	नमस्ते YashaCAM, मुझे अपने ऑफ़िस के लिए सुरक्षा चाहिए. कृपया मार्गदर्शन करें.
+Hello YashaCAM, I need security for my industrial facilities property. Please guide me.	नमस्कार YashaCAM, मला माझ्या कारखाना / गोदामासाठी सुरक्षा हवी आहे. कृपया मार्गदर्शन करा.	नमस्ते YashaCAM, मुझे अपनी फ़ैक्ट्री / गोदाम के लिए सुरक्षा चाहिए. कृपया मार्गदर्शन करें.
+Hello YashaCAM, I need security for my educational institutions property. Please guide me.	नमस्कार YashaCAM, मला माझ्या शाळा / संस्थेसाठी सुरक्षा हवी आहे. कृपया मार्गदर्शन करा.	नमस्ते YashaCAM, मुझे अपने स्कूल / संस्थान के लिए सुरक्षा चाहिए. कृपया मार्गदर्शन करें.

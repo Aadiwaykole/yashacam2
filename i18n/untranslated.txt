@@ -1,0 +1,169 @@
+# Text left in English (names, places, quotes, or not yet translated). Regenerated on every build.
+text	51 Balewadi
+text	AI
+text	AR Imperia
+text	Aaba Kamthe
+text	Abhay Wankhade
+text	Aditya Shagun Society
+text	Akurdi
+text	Akurdi · September 2026
+text	Ananda Sakore
+text	Arati Borge
+text	Armada Society
+text	Armada Society – lift camera
+alt	Aswani Promoters & Builders
+text	Balewadi
+text	Balewadi · October 2026
+text	Baner
+text	Baner–Pashan Road
+text	Bavdhan
+text	Beed
+text	Bhama Pearl Society
+text	Bhama Pearl, B Wing
+text	Bhosari
+text	CCTV SERVICES
+text	Chakan
+text	Chinchwad
+text	City Car Decor
+text	City Car Decore
+alt	Croma
+text	DK Wines
+text	Daund
+text	Dwarka Lords Society
+text	Dwarka Suncrest Society
+text	Earrla Jewellers Silver
+text	Echoing Greens Mall
+text	Eclectica Homes Society
+alt	Elpro City Square
+text	English
+text	Favolosa Society
+alt	GK Builders & Developers
+text	Ganesh Peth
+text	Google
+text	Gorakshparsh
+text	Goraksparsh
+alt	Government of India
+text	HD / IP
+text	Hadapsar
+alt	Harikrupa Builders
+text	Hinjewadi
+text	I Trend Tower
+alt	Indian Air Force
+alt	Indian Army
+alt	Indian Navy
+text	Instagram · @yashacam
+text	Jawed Habib Salon
+text	Jawed Habib Salon, Rainbow Plaza
+text	Jd
+text	Jejuri MIDC
+text	Justdial
+text	Kakade Park, Chinchwad
+text	Kalewadi
+text	Kamlai Motors
+text	Kasarsai · August 2026
+text	Katraj
+text	Kharda, Jamkhed
+alt	Kohinoor
+text	Kokane Chowk
+text	Kokane Chowpati
+text	Koovers
+text	Koovers Kunal
+text	Koovers, Chinchwad · Mar 2025
+text	Krushana Magar
+text	Kumar Builders
+alt	Kumar Properties
+text	Kumar Selena Society
+aria-label	Language / भाषा
+text	Laxmi Vrindavan Society
+text	Lifeline Hospital
+text	Livogue Society
+text	Madhali Ali, Wai, Satara – 412803
+text	Mahalunge
+text	Mahalunge Hotel
+text	Manilal Kumar
+text	Mi Store
+text	Moshi
+alt	NIBE Limited
+text	NSG Royal One Society
+text	Nashik Phata
+text	Nayan Patil
+text	Orbisoul Downtown
+text	Ovhal Spring Society
+text	Palash Ayush
+alt	Paranjape Schemes
+text	Park Street, Wakad
+text	Park Titanium
+text	Park Titanium Society
+text	Pashan–Baner Road
+text	Pimple Nilakh
+text	Pimple Saudagar
+text	Pimpri
+alt	Pimpri Chinchwad Municipal Corporation (PCMC)
+text	Platinum Tower
+alt	Praj Industries
+text	Pristine Prolife Phase 2
+text	Punawale
+text	Pune
+text	Rahatani
+text	Rainbow Plaza, Pimple Saudagar
+text	Rama Building, Kokane Chowk, Jyotiba Colony, Rambagh Colony, Pimple Saudagar, Pimpri-Chinchwad, Maharashtra 411017
+text	Rama Building, Kokane Chowk, Jyotiba Colony, Rambagh Colony, Pimpri-Chinchwad, Maharashtra 411017.
+text	Rama Building, Kokane Chowk, Pimple Saudagar, Pune – 411017
+alt	Rama Group
+text	Regency Astra
+text	Rohit Khot
+text	Roseland Society
+text	Royal International School
+text	Royal Majestic
+text	Rubab
+text	Sai Datta Properties
+text	Sai Luxuria Society · Feb 2025
+text	Sai Luxuria Society · Krushana Magar: “Fast installation and perfect work.”
+text	Sangamwadi
+text	Sangavi
+text	Sangvi
+text	Saraswati Society
+text	Savali Collection
+text	Shikhar Pathak
+alt	Shirke
+text	Shitolekar Motors
+text	Shive, Maval
+text	Shivraj Nagar
+text	Shreegonda Nagar
+text	Signature Majestic Tower
+text	Skyleaps Industries Pvt. Ltd.
+text	Solitaire Society
+text	Spot 18 Mall
+text	Sunshine Villa Rowhouse
+text	Swiss County, J Wing
+text	Tapkir Chowk
+alt	Tata Motors
+text	The Capital Mall
+text	Thergaon
+alt	Toyota
+text	Toyota Kirloskar Motor
+text	Toyota Kirloskar Motor Pvt. Ltd.
+text	Trimurti Society
+text	Twin Arc Society
+text	VSS
+text	VTP Leonara
+text	Vidyarthi Sahayyak Samiti
+alt	Vilas Javdekar Developers
+text	Vishal Nagar, Pimple Nilakh
+text	Vishwambhar Jadhav
+text	Wakad
+text	WhatsApp
+text	Xrbia Tower
+text	Yadnya Sports & Wellness Club
+text	YashaCAM
+text	mane.arjun639@gmail.com
+text	yasha37cam@gmail.com
+text	© 2026 YashaCAM CCTV Services
+text	“Fast installation and perfect work. Highly recommend.”
+text	“From the initial site survey to the final commissioning, the Yashacam team demonstrated high levels of professionalism, technical expertise, and commitment to quality.”
+text	“Quickly response and fast installation completed.”
+text	“Superior installation with finishing work. Fully satisfied.”
+text	“The Yashacam team provided excellent service with professional installation and proper guidance.”
+text	“Very fast 7IP camera installation completed at kalewadi from yashacam cctv services.”
+text	“YASHACAM team did permanent solution for us.”
+text	● REC · AI
