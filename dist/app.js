@@ -114,21 +114,34 @@ document.querySelectorAll('form[data-quote]').forEach(form=>{
 })();
 
 /* ---- v2: CCTV planner (estimates only – no prices) ---- */
+const YashaPlanner=window.YashaPlanner={
+ // cameras: n = starting estimate, shown as low–high; channels = recorder size
+ cameras({type,entrances,floors,parking,extra}){
+  const base={flat:1,house:2,shop:2,office:2,society:4,factory:4}, perFloor={flat:0,house:1,shop:1,office:1,society:1,factory:1};
+  const n=base[type]+(entrances-1)+perFloor[type]*(floors-1)+parking+extra;
+  const low=Math.max(1,n), high=Math.max(low+1,Math.ceil(n*1.3));
+  return {low,high,channels:[4,8,16,32,64].find(c=>c>=high)||'64+'};
+ },
+ // storage: typical bitrate per camera → GB per day → TB for the period
+ storage({cameras,res,codec,days,duty}){
+  const rate={h265:{2:2,4:3,5:4,8:6},h264:{2:4,4:6,5:8,8:12}};
+  const gbPerDay=rate[codec][res]*86400/8/1000*duty;           // per camera
+  const tb=gbPerDay*cameras*days/1000;
+  return {gbPerDay,tb,disk:[0.5,1,2,3,4,6,8,10,12,16].find(d=>d>=tb*1.1)};
+ }
+};
 (function(){
  const PHONE='917744913737';
  const waLink=text=>'https://wa.me/'+PHONE+'?text='+encodeURIComponent(text);
  const clamp=(v,min,max)=>Math.min(max,Math.max(min,Math.round(+v||min)));
  const cam=document.getElementById('camera-planner');
  if(cam){
-  const base={flat:1,house:2,shop:2,office:2,society:4,factory:4}, perFloor={flat:0,house:1,shop:1,office:1,society:1,factory:1};
   const names={flat:'Flat / apartment',house:'Independent house / bungalow',shop:'Shop / showroom',office:'Office',society:'Housing society',factory:'Factory / warehouse'};
   const extraNames={counter:'cash counter',lift:'lift lobby / staircase',perimeter:'compound wall',store:'store room',backyard:'backyard / terrace'};
   function calc(){
    const f=cam.elements, type=f.type.value, ent=clamp(f.entrances.value,1,20), floors=clamp(f.floors.value,1,30), park=+f.parking.value;
    const extras=[...cam.querySelectorAll('input[name=extra]:checked')];
-   let n=base[type]+(ent-1)+perFloor[type]*(floors-1)+park+extras.reduce((t,x)=>t+(+x.dataset.weight||1),0);
-   const low=Math.max(1,n), high=Math.max(low+1,Math.ceil(n*1.3));
-   const ch=[4,8,16,32,64].find(c=>c>=high)||'64+';
+   const {low,high,channels:ch}=YashaPlanner.cameras({type,entrances:ent,floors,parking:park,extra:extras.reduce((t,x)=>t+(+x.dataset.weight||1),0)});
    cam.elements.result.innerHTML='<strong>About '+low+'–'+high+' cameras</strong><span>A '+ch+'-channel recorder (DVR/NVR) would suit this setup.</span>';
    const msg=['Hello YashaCAM, I used the CCTV planner on your website.','Property: '+names[type],'Entrances / gates: '+ent,'Floors: '+floors,
     'Parking: '+['None','Small','Large'][park], extras.length?'Also cover: '+extras.map(x=>extraNames[x.value]).join(', '):null,
@@ -139,13 +152,9 @@ document.querySelectorAll('form[data-quote]').forEach(form=>{
  }
  const st=document.getElementById('storage-planner');
  if(st){
-  const rate={h265:{2:2,4:3,5:4,8:6},h264:{2:4,4:6,5:8,8:12}};
-  const disks=[0.5,1,2,3,4,6,8,10,12,16];
   function calc(){
    const f=st.elements, n=clamp(f.cameras.value,1,128), res=f.res.value, codec=f.codec.value, days=+f.days.value, duty=+f.mode.value;
-   const gbPerDay=rate[codec][res]*86400/8/1000*duty;           // per camera
-   const tb=gbPerDay*n*days/1000;
-   const disk=disks.find(d=>d>=tb*1.1);
+   const {gbPerDay,tb,disk}=YashaPlanner.storage({cameras:n,res,codec,days,duty});
    const diskText=disk?(disk<1?'500 GB':disk+' TB')+' hard disk':'more than 16 TB – a multi-disk recorder';
    st.elements.result.innerHTML='<strong>About '+(tb<1?Math.round(tb*1000)+' GB':tb.toFixed(1)+' TB')+' needed</strong><span>Suggested: '+diskText+' (≈ '+Math.round(gbPerDay*n)+' GB per day for all cameras).</span>';
    const msg=['Hello YashaCAM, I used the storage planner on your website.','Cameras: '+n,'Resolution: '+res+' MP','Compression: '+(codec==='h265'?'H.265':'H.264 / not sure'),

@@ -72,3 +72,26 @@ A language switch (English | मराठी | हिंदी) sits in the dark
 - **Kept in English on purpose:** company, client, society and place names, addresses, phone numbers, emails, and customers' own review quotes. `i18n/untranslated.txt` lists everything left in English after each build.
 - **WhatsApp:** the quote form message uses Marathi/Hindi labels; the chosen options (service, property type) stay in English so the owner sees the same values from every page.
 - Pages not yet translated (service detail pages, products, planner, privacy) link from the switch to the Marathi/Hindi home page.
+
+
+## Chat assistant (YashaCAM Assistant)
+
+A button-based assistant on every page (no AI, no API key, no server, no running cost). Files are in `dist/chatbot/`:
+
+| File | Purpose |
+|---|---|
+| `flows.js` | **The conversation**: questions, answers, buttons, FAQ. Edit this to change what it says. |
+| `whatsapp.js` | WhatsApp messages and the enquiry summary |
+| `ui.js`, `cards.js`, `form.js`, `dom.js`, `chatbot.css` | The chat window |
+| `state.js` | Remembers choices for the current tab only; typed name/area/notes are never stored |
+| `index.js` | Floating button and greeting; the rest loads only when the chat is opened |
+| `data.js`, `strings.*.js`, `launcher-text.js` | **Generated, do not edit** |
+
+After any change run `python i18n/build_i18n.py`. It stops and lists the text if a translation is missing.
+
+- **Add an FAQ:** in `flows.js`, add a line to `FAQ`: `parking: {q: T('Question?'), a: T('Answer.')},`. Add both texts to `i18n/chatbot.tsv` (English, Marathi, Hindi, separated by tabs). Run the build.
+- **Add a question to an enquiry:** add it to `FIELDS`, then put its name in the `steps` of the right flow in `FLOWS`. It appears in the summary, the Edit list and the WhatsApp message by itself.
+- **Change phone, email, address or hours, add a product or a client site:** change the website page as usual and run the build. The assistant reads them from the pages (contact, footer, home business data, products, services, projects, CCTV planner).
+- **Calculators:** the formulas are in `YashaPlanner` in `app.js`, shared by the planner page and the assistant.
+- **Adding a language:** add it to `LANGS` in `i18n.js` and to the build scripts.
+- **Adding AI later:** keep the key on a small server, never in these files. Add a text box in `ui.js` that sends the question to that server and shows the reply as a normal message; the button conversation stays as the fallback.

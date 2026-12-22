@@ -451,6 +451,25 @@ html[data-theme=dark] .install-app:hover{background:#8ad9da;color:#06232a}
 @media(max-width:1100px){.work-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:760px){.work-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.work-card .installation-caption{display:block;padding:10px}.work-card strong{font-size:14px}}
 
+/* ===== chat assistant: floating button above WhatsApp (the window itself is in /chatbot/chatbot.css) ===== */
+.chat-launcher{position:fixed;right:22px;bottom:96px;z-index:22;width:60px;height:60px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:#075365;color:#fff;box-shadow:0 6px 22px #0003;transition:transform .25s,box-shadow .25s,background .25s;animation:chat-float 4.5s ease-in-out infinite}
+.chat-launcher:hover{background:#0d7283;transform:scale(1.08);box-shadow:0 12px 25px #0004}
+.chat-launcher:hover,.chat-launcher:focus-visible,.chat-launcher.is-open{animation:none}
+.chat-launcher:focus-visible{outline:3px solid #f2b705;outline-offset:2px}
+html[data-theme=dark] .chat-launcher{box-shadow:0 0 0 2px #8ad9da,0 6px 22px #0006}
+.chat-launcher::before{content:attr(data-tip);position:absolute;right:calc(100% + 12px);top:50%;transform:translate(6px,-50%);background:#10282e;color:#fff;font-size:13.5px;font-weight:700;padding:8px 12px;border-radius:8px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+.chat-launcher:not(.is-open):hover::before,.chat-launcher:not(.is-open):focus-visible::before{opacity:1;transform:translate(0,-50%)}
+.chat-dot{display:none;position:absolute;top:3px;right:3px;width:13px;height:13px;border-radius:50%;background:#f2b705;border:2px solid #fff}
+.has-news .chat-dot{display:block}
+@keyframes chat-float{50%{transform:translateY(-4px)}}
+.chat-greeting{position:fixed;right:96px;bottom:99px;z-index:23;display:flex;align-items:flex-start;max-width:270px;border:1px solid var(--line);border-radius:14px 14px 4px;background:#fff;color:var(--ink);box-shadow:0 12px 30px #10282e30;animation:enter .35s both}
+html[data-theme=dark] .chat-greeting{background:#132d34}
+.chat-greeting-text{padding:12px 0 12px 15px;border:0;background:none;color:inherit;font-size:14.5px;font-weight:700;line-height:1.4;text-align:left}
+.chat-greeting-close{display:grid;place-items:center;width:44px;height:44px;flex:none;border:0;background:none;color:var(--muted)}
+.install-app{bottom:170px}.install-tip{bottom:224px}
+@media(max-width:600px){.chat-launcher{right:14px;bottom:76px;width:56px;height:56px}.chat-greeting{right:80px;bottom:78px;max-width:min(250px,calc(100vw - 100px))}.install-app{bottom:146px}.install-tip{bottom:200px}.chat-open .chat-launcher{display:none}}
+@media print{.chat-launcher,.chat-greeting{display:none!important}}
+
 /* ===================== i18n (Marathi / Hindi) ===================== */
 .lang-switch{display:flex;align-items:center;gap:2px;margin-left:18px}
 .lang-switch a{padding:2px 8px;border-radius:5px;color:#cbdcdf;font-size:12.5px;line-height:1.5;white-space:nowrap}

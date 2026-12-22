@@ -13,6 +13,8 @@ import re
 import sys
 import urllib.parse
 
+import build_chatbot
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DIST = os.path.join(ROOT, 'dist')
 LANGS = {'mr': 'मराठी', 'hi': 'हिंदी'}
@@ -275,6 +277,7 @@ def patch_sitemap(origin):
 
 
 def main():
+    build_chatbot.build(WORDS, list(PAGES))  # chat assistant data, before the pages are copied
     home = open(os.path.join(DIST, 'index.html'), encoding='utf-8').read()
     origin = re.search(r'<link rel="canonical" href="(https?://[^/"]+)', home).group(1)
     # English pages: language switch everywhere, alternates on the translated ones
