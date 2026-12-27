@@ -5,8 +5,6 @@ const __t=s=>(__I18N[__LANG]&&__I18N[__LANG][s])||s;
 const __L=h=>__LANG!=="en"&&["/", "/services/", "/solutions/", "/contact/", "/about/", "/projects/"].includes(h.split(/[?#]/)[0])?"/"+__LANG+h:h;
 /* i18n:end */
 const phone='917744913737';
-const menu=document.querySelector('.menu');
-menu?.addEventListener('click',()=>{const opened=document.querySelector('.links').classList.toggle('open');menu.setAttribute('aria-expanded',opened);menu.textContent=opened?'×':'☰'});
 document.querySelectorAll('[data-filter]').forEach(btn=>btn.addEventListener('click',()=>{const group=btn.closest('.filter-area');group.querySelectorAll('[data-filter]').forEach(x=>x.setAttribute('aria-pressed',String(x===btn)));group.querySelectorAll('[data-category]').forEach(x=>x.hidden=btn.dataset.filter!=='all'&&x.dataset.category!==btn.dataset.filter)}));
 document.querySelectorAll('form[data-quote]').forEach(form=>{const service=form.elements.service;const initial=new URLSearchParams(location.search).get('service');if(initial&&service){if(!Array.from(service.options).some(o=>o.value===initial)) service.add(new Option(initial,initial));service.value=initial}const cameras=form.querySelector('[data-cameras]');function update(){if(cameras)cameras.hidden=!/CCTV|Camera|DVR|NVR|AI|Society|Not sure/i.test(service.value)}service?.addEventListener('change',update);update();form.addEventListener('submit',e=>{e.preventDefault();if(!form.reportValidity())return;const lines=[__t('Hello YashaCAM, I would like to request a quotation.')];for(const [k,v] of new FormData(form)){if(v&&(!(k==='Camera count')||!cameras?.hidden))lines.push(__t(k==='service'?'Service':k)+': '+v)}window.open('https://wa.me/'+phone+'?text='+encodeURIComponent(lines.join('\n')),'_blank','noopener,noreferrer');const status=form.querySelector('[role=status]');if(status)status.textContent=__t('Your enquiry is ready in WhatsApp. Review and send it there.')})});
 const gallery=document.querySelector('#gallery-dialog');document.querySelector('[data-gallery]')?.addEventListener('click',()=>gallery.showModal());document.querySelector('[data-close]')?.addEventListener('click',()=>gallery.close());gallery?.addEventListener('click',e=>{if(e.target===gallery)gallery.close()});
@@ -179,11 +177,28 @@ const YashaPlanner=window.YashaPlanner={
  document.addEventListener('click',e=>{if(!e.target.closest('.has-menu'))closeAll()});
  const onScroll=()=>header?.classList.toggle('is-scrolled',scrollY>8);onScroll();addEventListener('scroll',onScroll,{passive:true});
  if(menuBtn&&links){
-  const sync=()=>{const open=links.classList.contains('open');document.documentElement.classList.toggle('menu-open',open);menuBtn.setAttribute('aria-label',open?__t('Close navigation'):__t('Open navigation'))};
-  menuBtn.addEventListener('click',sync);sync();
-  links.addEventListener('click',e=>{const a=e.target.closest('a');if(a&&links.classList.contains('open')&&(a.hash||a.pathname===location.pathname)){menuBtn.click()}});
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&links.classList.contains('open')){menuBtn.click();menuBtn.focus()}});
-  matchMedia('(min-width:900.02px)').addEventListener('change',m=>{if(m.matches&&links.classList.contains('open'))menuBtn.click()});
+  const isOpen=()=>links.classList.contains('open');
+  const setMenu=open=>{
+   links.classList.toggle('open',open);
+   document.documentElement.classList.toggle('menu-open',open);
+   menuBtn.setAttribute('aria-expanded',String(open));
+   menuBtn.setAttribute('aria-label',open?__t('Close navigation'):__t('Open navigation'));
+   menuBtn.textContent=open?'×':'☰';
+   if(open)links.scrollTop=0;
+   else closeAll();
+  };
+  const closeMenu=()=>{if(isOpen())setMenu(false)};
+  menuBtn.addEventListener('click',()=>setMenu(!isOpen()));
+  document.addEventListener('click',e=>{
+   if(menuBtn.contains(e.target))return;
+   if(!links.contains(e.target)||e.target.closest('a'))closeMenu();
+  });
+  document.addEventListener('keydown',e=>{
+   if(e.key==='Escape'&&isOpen()){closeMenu();menuBtn.focus()}
+  });
+  matchMedia('(max-width:900px)').addEventListener('change',closeMenu);
+  addEventListener('pageshow',closeMenu);
+  setMenu(false);
  }
 })();
 
@@ -260,4 +275,35 @@ document.querySelectorAll('form[data-quote]').forEach(form=>{
  more.addEventListener('click',()=>{open=!open;apply();if(!open)sec.scrollIntoView({block:'start'})});
  sec.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>setTimeout(apply)));
  apply();
+})();
+
+/* Homepage recruitment notice */
+(()=>{
+ const home=__L('/');
+ if(![home,home+'index.html'].includes(location.pathname))return;
+ const key='yashacam-hiring-dismissed';
+ try{if(sessionStorage.getItem(key))return}catch{}
+ const [title,contact,close]=({
+  en:['We’re hiring','Contact us','Dismiss hiring notice'],
+  mr:['आम्ही भरती करत आहोत','संपर्क करा','भरतीची सूचना बंद करा'],
+  hi:['हम भर्ती कर रहे हैं','संपर्क करें','भर्ती की सूचना बंद करें']
+ })[__LANG] || [];
+ if(!title)return;
+ const card=document.createElement('aside');
+ card.className='hiring-notice';
+ card.setAttribute('aria-label',title);
+ card.innerHTML=`<a href="${__L('/contact/')}">
+  <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
+   <rect x="2" y="7" width="20" height="14" rx="3"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M2 12q10 5 20 0M12 13v4"/>
+  </svg>
+  <strong>${title}</strong><span>${contact} <b aria-hidden="true">→</b></span>
+ </a><button type="button" aria-label="${close}">×</button>`;
+ const dismiss=()=>{
+  card.remove();
+  try{sessionStorage.setItem(key,'1')}catch{}
+ };
+ card.querySelector('button').addEventListener('click',dismiss);
+ card.querySelector('a').addEventListener('click',dismiss);
+ card.addEventListener('keydown',e=>{if(e.key==='Escape')dismiss()});
+ setTimeout(()=>document.body.append(card),1500);
 })();
